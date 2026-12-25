@@ -10,34 +10,28 @@ metadata:
 spec:
   replicas: 2
   revisionHistoryLimit: 5
-
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 1
       maxUnavailable: 0
-
   selector:
     matchLabels:
       app: java-orders-app
-
   template:
     metadata:
       labels:
         app: java-orders-app
         app.kubernetes.io/name: java-orders-app
-
     spec:
       containers:
         - name: java-orders-app
           image: prat1980/java-orders-app:0.0.1-SNAPSHOT
           imagePullPolicy: Always
-
           ports:
             - name: http
               containerPort: 8181
               protocol: TCP
-
           livenessProbe:
             httpGet:
               path: /health
@@ -46,7 +40,6 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
-
           readinessProbe:
             httpGet:
               path: /health
@@ -55,11 +48,10 @@ spec:
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 3
-
-          # resources:
-          #   requests:
-          #     cpu: 100m
-          #     memory: 128Mi
-          #   limits:
-          #     cpu: 500m
-          #     memory: 512Mi
+# resources:
+#   requests:
+#     cpu: 100m
+#     memory: 128Mi
+#   limits:
+#     cpu: 500m
+#     memory: 512Mi
